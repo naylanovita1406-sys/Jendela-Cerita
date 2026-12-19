@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jendela Cerita — Ruang Aman Anak SD</title>
+  <style>
+    :root {
+      --card: rgba(255, 255, 255, 0.93);
+      --ink: #27323a;
+      --muted: #586670;
+      --teal: #1f7a74;
+      --teal-soft: #dff4f1;
+      --coral: #e76f51;
+      --sun: #f4a261;
+      --warn-bg: #fff2d6;
+      --warn-border: #e09f3e;
+      --radius: 24px;
+      --font-serif: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      font-family: var(--font-serif);
+      color: var(--ink);
+      font-size: 1.08rem;
+      line-height: 1.55;
+      padding: 18px;
+      position: relative;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #cbeeff 0%, #eaf8ff 42%, #fff3dc 76%, #d9f2c7 100%);
+    }
+
+    /* BACKGROUND PELANGI & PEMANDANGAN ANAK SD */
+    .bg-scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .cloud-a { animation: driftA 22s ease-in-out infinite; }
+    .cloud-b { animation: driftB 28s ease-in-out infinite; }
+    @keyframes driftA { 0%,100% { transform: translateX(0); } 50% { transform: translateX(28px); } }
+    @keyframes driftB { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-26px); } }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,244,228,0.95));
+      border: 3px solid #f2d7b8;
+      border-radius: 30px;
+      padding: 22px;
+      box-shadow: 0 14px 32px rgba(31, 122, 116, 0.14);
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      border: 1.5px solid #96d4ce;
+    }
+    h1 { margin: 8px 0 6px; font-size: 2.15rem; color: var(--teal); }
+    h2 { margin: 0 0 6px; font-size: 1.55rem; color: var(--teal); }
+    h3 { margin: 0 0 8px; font-size: 1.35rem; color: var(--teal); }
+    .meta { color: var(--muted); font-size: 0.96rem; }
+
+    /* LAYAR DEPAN PENENANG */
+    .calm-arena {
+      position: relative;
+      height: 250px;
+      border-radius: 22px;
+      border: 2.5px solid #bfe4e0;
+      background: linear-gradient(180deg, #e7f8ff 0%, #fff7e8 100%);
+      overflow: hidden;
+      margin: 14px 0;
+    }
+    .breath-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 126px;
+      height: 126px;
+      margin: -63px 0 0 -63px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255,255,255,0.96) 0%, rgba(168,230,224,0.82) 70%);
+      border: 3px dashed var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      font-weight: 700;
+      color: var(--teal);
+      animation: calmBreath 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes calmBreath {
+      0%, 100% { transform: scale(0.85); }
+      45% { transform: scale(1.22); }
+      70% { transform: scale(1.22); }
+    }
+    .bubble {
+      position: absolute;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(31, 122, 116, 0.16);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .bubble:hover { transform: scale(1.12); }
+
+    .grade-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 660px) { .grade-grid { grid-template-columns: 1fr; } }
+    .grade-btn {
+      border: 2.5px solid #cfe3e8;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .grade-btn:hover { transform: translateY(-2px); border-color: var(--sun); }
+    .grade-btn.active {
+      border-color: var(--teal);
+      background: #dff6f2;
+      box-shadow: 0 0 0 3px rgba(31, 122, 116, 0.16);
+    }
+    .grade-btn strong { display: block; font-size: 1.25rem; color: var(--teal); }
+    .grade-btn span { display: block; font-size: 0.92rem; color: var(--muted); }
+
+    .card {
+      background: var(--card);
+      border: 2.5px solid #f0dec8;
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+    }
+    label { display: block; margin: 14px 0 6px; font-weight: 700; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 14px; }
+    .chip {
+      border: 2px solid #c6d6de;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .chip:hover { border-color: var(--sun); background: #fff9ef; }
+    .chip.selected {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+      font-weight: 700;
+    }
+
+    .q-box {
+      background: #fff6e5;
+      border: 2px dashed #e6b87d;
+      border-radius: 20px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+    .q-item {
+      background: rgba(255,255,255,0.75);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .q-item:last-child { margin-bottom: 0; }
+    .q-text { font-weight: 700; margin-bottom: 6px; }
+
+    .teacher-note {
+      background: #e6f7f5;
+      border-left: 5px solid var(--teal);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+    select, textarea, input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid #c6d6de;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 115px; resize: vertical; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      background: var(--coral);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 22px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn.teal { background: var(--teal); }
+    .btn.secondary { background: #e3eaee; color: var(--ink); font-size: 0.95rem; padding: 9px 14px; }
+    .wa-box {
+      background: #e7f8ef;
+      border: 2px solid #79c99b;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .safety {
+      background: var(--warn-bg);
+      border-left: 5px solid var(--warn-border);
+      padding: 12px 15px;
+      border-radius: 12px;
+      margin-top: 16px;
+    }
+    .closing-card {
+      background: linear-gradient(135deg, #e4f7f4, #fff2dc);
+      border: 2.5px solid #88cbc4;
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .hidden { display: none; }
+    .status { margin-top: 10px; color: var(--teal); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <svg class="bg-scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="1260" cy="130" r="78" fill="#ffe066" opacity="0.82" />
+    <path d="M-80 470 Q360 110 860 470" fill="none" stroke="#ff9aa2" stroke-width="20" opacity="0.34" />
+    <path d="M-80 494 Q360 134 860 494" fill="none" stroke="#ffd3b6" stroke-width="20" opacity="0.38" />
+    <path d="M-80 518 Q360 158 860 518" fill="none" stroke="#ffeaa7" stroke-width="20" opacity="0.38" />
+    <path d="M-80 542 Q360 182 860 542" fill="none" stroke="#b8f2e6" stroke-width="20" opacity="0.4" />
+    <g class="cloud-a" fill="#ffffff" opacity="0.85">
+      <ellipse cx="220" cy="145" rx="95" ry="34" />
+      <circle cx="185" cy="126" r="36" />
+      <circle cx="248" cy="122" r="42" />
+    </g>
+    <g class="cloud-b" fill="#ffffff" opacity="0.82">
+      <ellipse cx="980" cy="190" rx="110" ry="36" />
+      <circle cx="940" cy="170" r="40" />
+      <circle cx="1015" cy="166" r="44" />
+    </g>
+    <path d="M0 720 Q340 600 720 710 T1440 680 L1440 900 L0 900 Z" fill="#a8e09e" opacity="0.58" />
+    <path d="M0 775 Q440 680 940 775 T1440 755 L1440 900 L0 900 Z" fill="#7ec886" opacity="0.62" />
+  </svg>
+
+  <div class="wrap">
+    <section class="hero">
+      <span class="badge">🌈 Jendela Cerita • Ruang Aman Anak SD ✨</span>
+      <h1>🧸 Suaramu Berharga 🌟</h1>
+      <p class="meta" style="margin:0;">
+        🎈 Tenangkan diri dulu bersama gelembung ceria, lalu klik masuk untuk bercerita sesuai kelasmu! 🖍️
+      </p>
+    </section>
+
+    <!-- HALAMAN DEPAN PENENANG -->
+    <section class="card" id="welcomeScreen">
+      <h2>🫧 Sesi Penenang Dulu Yuk 🧸</h2>
+      <p class="meta" style="margin:0;">
+        🌱 Tarik napas pelan mengikuti lingkaran, lalu ketuk gelembung bintang, awan, &amp; adik kecil di bawah ini! ⭐
+      </p>
+
+      <div class="calm-arena" id="calmArena">
+        <div class="breath-ring" id="breathText">🌱 Tarik napas...<br>pelan ya 🎈</div>
+      </div>
+
+      <div class="row" style="justify-content:space-between;">
+        <div class="meta">🌟 Gelembung ditenangkan: <strong id="calmScore">0</strong></div>
+        <div class="row" style="margin:0;">
+          <button type="button" class="btn secondary" id="btnResetBubbles">🔄 Munculkan Lagi</button>
+          <button type="button" class="btn teal" id="btnEnterStory">✨ Lanjut ke Jendela Cerita 🧸</button>
+        </div>
+      </div>
+
+      <div class="wa-box">
+        <div>
+          <strong>📲 Konsultasi Langsung ke Guru 🤗</strong>
+          <div class="meta">WhatsApp Guru: <span id="waNumberDisplay">089505589156</span></div>
+        </div>
+        <a class="btn" id="waDirectLink" href="#" target="_blank" rel="noopener">💬 Chat WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- APLIKASI KONSELING UTAMA -->
+    <div id="storyApp" class="hidden">
+      <div class="row" style="margin:0 0 12px;justify-content:space-between;">
+        <button type="button" class="btn secondary" id="btnBackCalm">⬅️ Kembali ke Penenang 🫧</button>
+        <a class="btn secondary" id="waTopLink" href="#" target="_blank" rel="noopener">💬 Chat WA Guru</a>
+      </div>
+
+      <div class="grade-grid" id="gradeGrid">
+        <button type="button" class="grade-btn active" data-grade="Kelas 1">
+          <strong>🐣 Kelas 1</strong>
+          <span>5 tanya super singkat &amp; cerita bebas 🎨</span>
+        </button>
+        <button type="button" class="grade-btn" data-grade="Kelas 2">
+          <strong>🐥 Kelas 2</strong>
+          <span>5 tanya pendek &amp; cerita singkat 🧩</span>
+        </button>
+        <button type="button" class="grade-btn" data-grade="Kelas 3–6">
+          <strong>🚀 Kelas 3–6</strong>
+          <span>Skala rasa, 5 tanya &amp; cerita 🌟</span>
+        </button>
+      </div>
+
+      <section class="card">
+        <h2 id="gradeTitle">🐣 Cerita Kelas 1</h2>
+        <p class="meta" id="gradeDesc">Klik perasaan dan topik di bawah ini ya 🎈</p>
+
+        <label>🎨 1. Perasaanmu hari ini apa?</label>
+        <div class="chips" id="emoChips">
+          <button type="button" class="chip" data-emo="Senang">😄 Senang</button>
+          <button type="button" class="chip" data-emo="Sedih">🥺 Sedih</button>
+          <button type="button" class="chip" data-emo="Marah">😤 Marah</button>
+          <button type="button" class="chip" data-emo="Takut">🫣 Takut</button>
+          <button type="button" class="chip" data-emo="Bingung">🤔 Bingung</button>
+        </div>
+
+        <label>🧩 2. Tentang apa?</label>
+        <div class="chips" id="topicChips">
+          <button type="button" class="chip" data-topic="Teman">👫 Teman</button>
+          <button type="button" class="chip" data-topic="Rumah">🏡 Rumah</button>
+          <button type="button" class="chip" data-topic="Sekolah">🏫 Sekolah</button>
+          <button type="button" class="chip" data-topic="Badan">🩺 Badan</button>
+          <button type="button" class="chip" data-topic="Tugas & PR">✏️ Tugas &amp; PR</button>
+          <button type="button" class="chip" data-topic="HP & Main">🎮 HP &amp; Main</button>
+          <button type="button" class="chip" data-topic="Perlindungan">🛡️ Perlindungan</button>
+        </div>
+
+        <div id="scaleWrap" class="hidden">
+          <label for="skalaInput">📊 3. Seberapa berat perasaanmu? (1–5)</label>
+          <select id="skalaInput">
+            <option value="1">1 — Biasa saja 🙂</option>
+            <option value="2">2 — Agak mengganjal 😐</option>
+            <option value="3" selected>3 — Cukup terasa 😟</option>
+            <option value="4">4 — Berat 😢</option>
+            <option value="5">5 — Sangat berat 🆘</option>
+          </select>
+        </div>
+
+        <div class="q-box" id="questionBox">
+          <p class="meta" style="margin:0;">🧸 Klik salah satu topik di atas untuk memunculkan 5 pertanyaan singkat.</p>
+        </div>
+
+        <div class="teacher-note">
+          <strong>🌷 Kata-Kata Penguat dari Guru 🤗</strong>
+          <div id="teacherNoteText">Pilih topik di atas agar muncul pesan penguat yang sesuai.</div>
+        </div>
+
+        <label for="ceritaInput" id="storyLabel">✍️ Ceritamu (ketik sendiri)</label>
+        <textarea id="ceritaInput" placeholder="Tulis ceritamu di sini ya... 🖍️"></textarea>
+
+        <label for="namaInput">🏷️ Nama panggilan / Anonim (opsional)</label>
+        <input type="text" id="namaInput" placeholder="Contoh: Raka 🧒 atau kosongkan saja" />
+
+        <div class="row">
+          <button type="button" class="btn" id="btnSubmit">💌 Kirim Cerita</button>
+          <span class="meta" id="selectionSummary">Pilihan: Kelas 1 • Emosi: - • Topik: -</span>
+        </div>
+        <div class="status" id="statusMsg"></div>
+
+        <div class="wa-box">
+          <div>
+            <strong>📲 Perlu Konsultasi Langsung ke Guru? 🧸</strong>
+            <div class="meta">WhatsApp Guru: <span id="waBottomDisplay">089505589156</span></div>
+          </div>
+          <a class="btn teal" id="waStoryLink" href="#" target="_blank" rel="noopener">💬 Chat WhatsApp</a>
+        </div>
+
+        <div class="safety">
+          🚨 Kalau kamu takut, dipukul, diancam, atau sakit, langsung beri tahu Ibu/Bapak Guru ya 🤍
+        </div>
+      </section>
+
+      <section class="closing-card hidden" id="closingBox">
+        <h3>🌈 Penutup Konseling ✨</h3>
+        <p id="closingQuote"></p>
+        <p style="font-weight:700;color:#5c4332;margin:0;">
+          “Perasaanmu nyata, dan kamu berhak diperlakukan dengan adil serta aman. Kalau ada yang menyakiti, itu bukan salahmu.” 🤗🧸
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEACHER_WA = "6289505589156";
+      const TEACHER_WA_LABEL = "089505589156";
+      const SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbziVTtecVPcsWvIki4zA0SLZMwsEEmiO6zyfFcQtKEPiZdJtZyzYzTgCYSQCt2DBGLy/exec";
+
+      const GRADE_META = {
+        "Kelas 1": {
+          title: "🐣 Cerita Kelas 1",
+          desc: "5 pertanyaan super pendek. Jawab Ya / Tidak / Kadang, lalu tulis cerita sebisamu 🖍️",
+          label: "✍️ Ceritamu (boleh pendek, ketik sendiri)",
+          placeholder: "Contoh: Tadi aku nangis waktu istirahat... 🥺",
+          showScale: false,
+          options: ["👍 Ya", "🙅 Tidak", "🤷 Kadang"]
+        },
+        "Kelas 2": {
+          title: "🐥 Cerita Kelas 2",
+          desc: "5 pertanyaan singkat & jelas. Pilih jawaban lalu tulis ceritamu 🧩",
+          label: "✍️ Cerita singkatmu",
+          placeholder: "Contoh: Teman tidak mau berbagi mainan... 🧸",
+          showScale: false,
+          options: ["👍 Ya", "🙅 Tidak", "🤷 Kadang"]
+        },
+        "Kelas 3–6": {
+          title: "🚀 Cerita Kelas 3–6",
+          desc: "Skala rasa, 5 pertanyaan pemandu, lalu tulis cerita lengkapmu 🌟",
+          label: "✍️ Cerita lengkapmu",
+          placeholder: "Ceritakan kejadian, perasaanmu, dan bantuan yang kamu mau...",
+          showScale: true,
+          options: ["👍 Ya", "🙅 Tidak", "🔁 Sering", "🌱 Jarang"]
+        }
+      };
+
+      const TOPIC_DATA = {
+        "Teman": {
+          q12: [
+            "Apakah kamu berantem dengan teman? 👫",
+            "Apakah ada teman yang mengejekmu? 🙊",
+            "Apakah kamu tidak diajak main saat istirahat? 🛝",
+            "Apakah ada teman yang merebut barangmu? 🧸",
+            "Apakah kamu mau guru bantu bicara dengan teman? 🤍"
+          ],
+          q36: [
+            "Apakah ada teman yang mengejek, mengucilkan, atau membully kamu?",
+            "Apakah kamu merasa sulit percaya atau nyaman dengan kelompok temanmu?",
+            "Apakah konflik pertemanan ini terjadi berulang di kelas atau luar kelas?",
+            "Apakah ada tekanan untuk ikut melakukan hal yang kamu tidak mau?",
+            "Apakah kamu butuh bantuan guru atau konselor untuk menengahi?"
+          ],
+          note: "👫 Salah paham dengan teman itu wajar. Kamu berhak dihormati, didengar, dan tidak boleh diperlakukan kasar."
+        },
+        "Rumah": {
+          q12: [
+            "Apakah di rumah ada suara keras atau ribut? 🏡",
+            "Apakah kamu takut saat pulang ke rumah? 🚪",
+            "Apakah kamu merasa kesepian di rumah? 🧸",
+            "Apakah kamu dimarahi padahal sudah berusaha? 🥺",
+            "Apakah kamu butuh teman cerita tentang rumah? 🤍"
+          ],
+          q36: [
+            "Apakah suasana di rumah membuatmu cemas, sedih, atau kelelahan?",
+            "Apakah ada pertengkaran atau tekanan keluarga yang memengaruhi belajarmu?",
+            "Apakah kamu merasa kurang diperhatikan atau kesulitan bicara dengan orang tua?",
+            "Apakah ada tanggung jawab rumah yang terlalu berat untuk usiamu?",
+            "Apakah kamu ingin guru membantu mencari jalan aman untuk berdiskusi?"
+          ],
+          note: "🏡 Masalah di rumah bukan salah anak. Guru siap mendengarkan tanpa menghakimi dan membantu mencari jalan aman."
+        },
+        "Sekolah": {
+          q12: [
+            "Apakah ada bagian di sekolah yang bikin takut? 🏫",
+            "Apakah kamu merasa sendirian saat jam istirahat? 🎒",
+            "Apakah kamu takut ditanya di depan kelas? 🙋",
+            "Apakah ada tempat di sekolah yang bikin risih? 👀",
+            "Apakah kamu senang datang ke sekolah hari ini? 🌟"
+          ],
+          q36: [
+            "Apakah ada situasi di kelas atau lingkungan sekolah yang terasa tidak adil?",
+            "Apakah kamu cemas menghadapi kegiatan, ujian, atau aturan tertentu?",
+            "Apakah ada area sekolah yang membuatmu merasa kurang aman?",
+            "Apakah kamu merasa suara atau pendapatmu diabaikan?",
+            "Apakah kamu ingin menjadwalkan obrolan empat mata dengan guru?"
+          ],
+          note: "🏫 Sekolah seharusnya jadi tempat belajar yang hangat dan aman. Suaramu penting untuk memperbaiki suasana kelas."
+        },
+        "Badan": {
+          q12: [
+            "Apakah ada bagian badanmu yang sakit atau nyeri? 🩺",
+            "Apakah kepalamu pusing atau badanmu lemas? 💫",
+            "Apakah kamu sudah sarapan atau minum hari ini? 🥛",
+            "Apakah kamu ngantuk karena semalam susah tidur? 😴",
+            "Apakah kamu mau ke UKS atau beri tahu guru? 🏥"
+          ],
+          q36: [
+            "Apakah keluhan fisikmu sering muncul saat cemas, gugup, atau tertekan?",
+            "Apakah pola tidur atau makanmu sedang terganggu belakangan ini?",
+            "Apakah ada rasa sakit yang sudah berlangsung beberapa hari?",
+            "Apakah kamu sudah memberi tahu orang tua atau petugas UKS?",
+            "Apakah kamu butuh izin istirahat atau pendampingan medis?"
+          ],
+          note: "🩺 Kesehatan tubuhmu berharga. Kalau sakit, pusing, atau lemas, jangan ditahan sendirian."
+        },
+        "Tugas & PR": {
+          q12: [
+            "Apakah tugas hari ini terasa susah? ✏️",
+            "Apakah kamu bingung harus mulai dari mana? 🤔",
+            "Apakah kamu takut salah saat menulis? 📝",
+            "Apakah PR di rumah bikin kamu capek? 📚",
+            "Apakah kamu mau diajari pelan-pelan? 🌱"
+          ],
+          q36: [
+            "Apakah beban tugas atau PR membuatmu kewalahan atau takut dimarahi?",
+            "Apakah ada materi pelajaran yang belum kamu pahami sejak lama?",
+            "Apakah kamu kesulitan mengatur waktu mengerjakan tugas di rumah?",
+            "Apakah kamu merasa kurang fasilitas atau bantuan saat belajar?",
+            "Apakah kamu butuh penjelasan ulang dengan cara yang lebih sederhana?"
+          ],
+          note: "✏️ Belum paham pelajaran itu biasa. Bertanya dan minta bantuan adalah tanda kamu berani belajar."
+        },
+        "HP & Main": {
+          q12: [
+            "Apakah kamu lihat gambar atau video yang bikin takut? 📱",
+            "Apakah kamu sulit berhenti main HP? 🎮",
+            "Apakah ada game yang bikin kamu marah sekali? 😤",
+            "Apakah kamu main HP sampai lupa tidur? 🌙",
+            "Apakah kamu mau cerita soal tontonanmu? 💬"
+          ],
+          q36: [
+            "Apakah ada pesan, komentar, atau permainan online yang membuatmu tidak nyaman?",
+            "Apakah ada orang asing di internet yang mengajak chat atau minta foto?",
+            "Apakah waktu layar mengganggu tidur, makan, atau belajarmu?",
+            "Apakah kamu merasa terpaksa mengikuti tren atau tantangan online?",
+            "Apakah kamu butuh bantuan mengatur batas aman memakai gawai?"
+          ],
+          note: "🎮 Kalau ada tontonan, game, atau chat yang bikin risih atau takut, segera tutup dan beri tahu orang dewasa."
+        },
+        "Perlindungan": {
+          q12: [
+            "Apakah ada yang menyentuh badanmu padahal kamu tidak mau? 🛡️",
+            "Apakah ada yang memaksa atau mengancammu? 🚨",
+            "Apakah ada yang menyuruh merahasiakan hal buruk? 🤐",
+            "Apakah kamu merasa tidak aman di dekat seseorang? 🫣",
+            "Apakah kamu mau guru melindungi kamu sekarang? 🤗"
+          ],
+          q36: [
+            "Apakah kamu mengalami kekerasan fisik, bentakan keras, atau ancaman?",
+            "Apakah ada pelanggaran batas tubuh atau privasi yang membuatmu trauma?",
+            "Apakah kamu diminta menyimpan rahasia yang menyakiti atau merugikanmu?",
+            "Apakah kamu khawatir akan ada balasan jika bercerita?",
+            "Apakah kamu membutuhkan perlindungan dan pendampingan segera dari guru/konselor?"
+          ],
+          note: "🛡️ Tubuh, perasaan, dan hakmu wajib dilindungi. Rahasia yang menyakiti anak tidak perlu disimpan sendirian."
+        }
+      };
+
+      const state = { grade: "Kelas 1", emotion: "", topic: "", answers: {}, calmCount: 0 };
+
+      function buildWaUrl(customText) {
+        const text = encodeURIComponent(customText || "Halo Ibu/Bapak Guru, saya siswa SD ingin konsultasi lewat Jendela Cerita.");
+        return "https://wa.me/" + TEACHER_WA + "?text=" + text;
+      }
+
+      function syncWaLinks() {
+        document.getElementById("waNumberDisplay").textContent = TEACHER_WA_LABEL;
+        document.getElementById("waBottomDisplay").textContent = TEACHER_WA_LABEL;
+        const baseUrl = buildWaUrl("Halo Ibu/Bapak Guru, saya ingin konsultasi lewat Jendela Cerita.");
+        document.getElementById("waDirectLink").href = baseUrl;
+        document.getElementById("waTopLink").href = baseUrl;
+        document.getElementById("waStoryLink").href = baseUrl;
+      }
+
+      const arena = document.getElementById("calmArena");
+      const icons = ["🧒", "👧", "⭐", "☁️", "🌈", "🫧", "🧸", "🦋"];
+      const colors = ["#fff0b3", "#d8f3ff", "#ffe2e2", "#e2f8ea", "#f0e7ff"];
+
+      function spawnBubbles() {
+        arena.querySelectorAll(".bubble").forEach(function (el) { el.remove(); });
+        for (let i = 0; i < 8; i++) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "bubble";
+          const size = 50 + (i % 3) * 10;
+          b.style.width = size + "px";
+          b.style.height = size + "px";
+          b.style.background = colors[i % colors.length];
+          b.style.left = (6 + ((i * 12) % 82)) + "%";
+          b.style.top = (10 + ((i * 23) % 68)) + "%";
+          b.textContent = icons[i % icons.length];
+          b.addEventListener("click", function () {
+            state.calmCount += 1;
+            document.getElementById("calmScore").textContent = state.calmCount;
+            b.style.opacity = "0";
+            b.style.pointerEvents = "none";
+          });
+          arena.appendChild(b);
+        }
+      }
+
+      const breathEl = document.getElementById("breathText");
+      let breathPhase = 0;
+      setInterval(function () {
+        breathPhase = (breathPhase + 1) % 3;
+        if (breathPhase === 0) breathEl.innerHTML = "🌱 Tarik napas...<br>pelan ya 🎈";
+        else if (breathPhase === 1) breathEl.innerHTML = "✨ Tahan sebentar...<br>1, 2, 3 🧸";
+        else breathEl.innerHTML = "☁️ Hembuskan...<br>lega deh 🌈";
+      }, 2660);
+
+      document.getElementById("btnResetBubbles").addEventListener("click", spawnBubbles);
+      document.getElementById("btnEnterStory").addEventListener("click", function () {
+        document.getElementById("welcomeScreen").classList.add("hidden");
+        document.getElementById("storyApp").classList.remove("hidden");
+      });
+      document.getElementById("btnBackCalm").addEventListener("click", function () {
+        document.getElementById("storyApp").classList.add("hidden");
+        document.getElementById("welcomeScreen").classList.remove("hidden");
+      });
+
+      function updateSummary() {
+        document.getElementById("selectionSummary").textContent =
+          "Pilihan: " + state.grade + " • Emosi: " + (state.emotion || "-") + " • Topik: " + (state.topic || "-");
+      }
+
+      function renderQuestions() {
+        const box = document.getElementById("questionBox");
+        const note = document.getElementById("teacherNoteText");
+        if (!state.topic || !TOPIC_DATA[state.topic]) {
+          box.innerHTML = '<p class="meta" style="margin:0;">🧸 Klik salah satu topik di atas untuk memunculkan 5 pertanyaan singkat.</p>';
+          note.textContent = "Pilih topik di atas agar muncul pesan penguat yang sesuai.";
+          return;
+        }
+        const data = TOPIC_DATA[state.topic];
+        const meta = GRADE_META[state.grade];
+        const qs = state.grade === "Kelas 3–6" ? data.q36 : data.q12;
+        box.innerHTML = qs.map(function (q, i) {
+          const opts = meta.options.map(function (opt) {
+            const sel = state.answers[i] === opt ? " selected" : "";
+            return '<button type="button" class="chip' + sel + '" data-qindex="' + i + '" data-opt="' + opt + '">' + opt + "</button>";
+          }).join("");
+          return '<div class="q-item"><div class="q-text">💬 ' + (i + 1) + ". " + q + '</div><div class="chips">' + opts + "</div></div>";
+        }).join("");
+        note.textContent = data.note;
+      }
+
+      document.getElementById("gradeGrid").addEventListener("click", function (e) {
+        const btn = e.target.closest(".grade-btn");
+        if (!btn) return;
+        state.grade = btn.dataset.grade;
+        state.answers = {};
+        document.querySelectorAll(".grade-btn").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        const meta = GRADE_META[state.grade];
+        document.getElementById("gradeTitle").textContent = meta.title;
+        document.getElementById("gradeDesc").textContent = meta.desc;
+        document.getElementById("storyLabel").textContent = meta.label;
+        document.getElementById("ceritaInput").placeholder = meta.placeholder;
+        document.getElementById("scaleWrap").classList.toggle("hidden", !meta.showScale);
+        renderQuestions();
+        updateSummary();
+      });
+
+      document.getElementById("emoChips").addEventListener("click", function (e) {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        state.emotion = btn.dataset.emo;
+        document.querySelectorAll("#emoChips .chip").forEach(function (b) {
+          b.classList.toggle("selected", b === btn);
+        });
+        updateSummary();
+      });
+
+      document.getElementById("topicChips").addEventListener("click", function (e) {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        state.topic = btn.dataset.topic;
+        state.answers = {};
+        document.querySelectorAll("#topicChips .chip").forEach(function (b) {
+          b.classList.toggle("selected", b === btn);
+        });
+        renderQuestions();
+        updateSummary();
+      });
+
+      document.getElementById("questionBox").addEventListener("click", function (e) {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        const idx = Number(btn.dataset.qindex);
+        state.answers[idx] = btn.dataset.opt;
+        btn.parentElement.querySelectorAll(".chip").forEach(function (b) {
+          b.classList.toggle("selected", b === btn);
+        });
+      });
+
+      document.getElementById("btnSubmit").addEventListener("click", async function () {
+        const status = document.getElementById("statusMsg");
+        if (!state.emotion || !state.topic) {
+          status.textContent = "Pilih dulu perasaan dan topiknya ya 😊";
+          return;
+        }
+        const cerita = document.getElementById("ceritaInput").value.trim();
+        const nama = document.getElementById("namaInput").value.trim() || "Anonim";
+        const ansText = Object.keys(state.answers).map(function (k) {
+          return "Q" + (Number(k) + 1) + ":" + state.answers[k];
+        }).join(", ") || "-";
+        const payload = {
+          jenjang: state.grade,
+          nama: nama,
+          emosi: state.emotion,
+          topik: state.topic,
+          skala: GRADE_META[state.grade].showScale ? document.getElementById("skalaInput").value + "/5" : "-",
+          jawaban: ansText,
+          cerita: cerita || "(Tidak mengetik cerita tambahan)"
+        };
+
+        document.getElementById("closingQuote").textContent =
+          "Terima kasih sudah cerita (" + state.emotion + " • " + state.topic + "). " + TOPIC_DATA[state.topic].note;
+        document.getElementById("closingBox").classList.remove("hidden");
+        document.getElementById("ceritaInput").value = "";
+        document.getElementById("namaInput").value = "";
+
+        if (!SHEETS_ENDPOINT || SHEETS_ENDPOINT === "GANTI_URL_APPS_SCRIPT_KAMU") {
+          status.textContent = "Cerita selesai diproses (pasang URL Google Sheets di kode agar otomatis masuk ke sheet) 🎉";
+          return;
+        }
+
+        status.textContent = "Mengirim cerita ke ruang aman guru...";
+        try {
+          await fetch(SHEETS_ENDPOINT, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          status.textContent = "Cerita sudah diterima guru 🎉";
+        } catch (err) {
+          status.textContent = "Gagal mengirim otomatis, silakan pakai tombol Chat WhatsApp guru ya.";
+        }
+      });
+
+      spawnBubbles();
+      syncWaLinks();
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>
